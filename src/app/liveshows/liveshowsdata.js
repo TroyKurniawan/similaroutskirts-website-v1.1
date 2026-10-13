@@ -1,5 +1,15 @@
 export const LiveShowsData = [
     {
+        "video": "https://www.youtube.com/embed/7Uui855LRdY?si=v1elSN3KKzFc8CMZ",
+        "title": "San Japan 2026",
+        "date": "September 4th, 2026",
+        "venue": "Henry B. Gonzalez Convention Center",
+        "city": "San Antonio, TX",
+        "description": "The official anime rave of San Japan 2026!",
+        "host": "San Japan",
+        "host_link": "https://www.san-japan.org"
+    },
+    {
         "video": "https://www.youtube.com/embed/0gHBG1xz7Wk?si=h1kgKRm_hQmXeeYV",
         "title": "AniClover Deluxe 2026",
         "date": "May 24th, 2026",
