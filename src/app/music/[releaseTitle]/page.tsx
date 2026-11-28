@@ -17,8 +17,8 @@ export const generateMetadata = async ({
   let metaFound = false;
   for (const metaRelease of MusicData) {
     if (
-      metaRelease.title.replace(/\s/g, "").toLowerCase() ===
-      metaReleaseTitle.replace(/-/g, "")
+      metaRelease.title.replace(/[^a-zA-Z0-9]/g, "").toLowerCase() ===
+      metaReleaseTitle.replace(/[^a-zA-Z0-9]/g, "")
     ) {
       metaSong = metaRelease;
       metaFound = true;
@@ -86,9 +86,10 @@ async function SmartLink({ params }: Props) {
   let song = MusicData[0];
   let found = false;
   for (const release of MusicData) {
+    // Check to see if the URL matches the release title, thereby confirming this is a valid release
     if (
-      release.title.replace(/\s/g, "").toLowerCase() ===
-      releaseTitle.replace(/-/g, "")
+      release.title.replace(/[^a-zA-Z0-9]/g, "").toLowerCase() ===
+      releaseTitle.replace(/[^a-zA-Z0-9]/g, "")
     ) {
       song = release;
       found = true;
@@ -129,7 +130,7 @@ async function SmartLink({ params }: Props) {
         <div className="w-screen mt-8 grid justify-center place-content-center">
           {/* Main Box */}
           <div
-            className="w-80 md:w-96 grid justify-center py-4 md:py-6 my-16 shadow-xl
+            className="w-96 md:w-[450px] grid justify-center justify-items-center py-4 md:py-6 my-16 shadow-xl
                         border-4 border-slate-800 bg-slate-900 backdrop-blur bg-opacity-80 space-y-4
                         animate-fadeInSlide"
           >
@@ -142,14 +143,16 @@ async function SmartLink({ params }: Props) {
 
             {/* Title */}
             <div className="w-full h-16 grid place-items-center">
-              <h1 className="font-black text-2xl md:text-3xl">{song.title}</h1>
-              <h2 className="font-bold text-gray-500 md:text-lg">{subtitle}</h2>
+              <h1 className="font-black text-xl md:text-2xl">{song.title}</h1>
+              <h2 className="font-bold text-gray-500 text-sm md:text-base">
+                {subtitle}
+              </h2>
             </div>
 
             <span className="w-full h-[3px] bg-slate-800" />
 
             {/* Links */}
-            <div>
+            <div className="w-full">
               {song.spotify && <Link site="Spotify" url={song.spotify} />}
               {song.apple_music && (
                 <Link site="Apple Music" url={song.apple_music} />
