@@ -1,5 +1,15 @@
 export const LiveShowsData = [
     {
+        "video": "https://www.youtube.com/embed/1UwPmPlfZ8g?si=fUIynBRPqikNqgq5",
+        "title": "Youmacon 2026",
+        "date": "October 31st, 2026",
+        "venue": "Huntington Place",
+        "city": "Detroit, MI",
+        "description": "The official anime rave of Youmacon 2026!",
+        "host": "Senpai Squad",
+        "host_link": "https://www.senpaisquad.net"
+    },
+    {
         "video": "https://www.youtube.com/embed/7Uui855LRdY?si=v1elSN3KKzFc8CMZ",
         "title": "San Japan 2026",
         "date": "September 4th, 2026",

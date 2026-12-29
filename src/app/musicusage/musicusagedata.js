@@ -38,6 +38,7 @@ export const MusicUsageData = [
             "- osu!",
             "- Project Arrythmia",
             "- Rhythm Doctor",
+            "- Rizline",
             "- Soundodger 2",
         ]
     },
